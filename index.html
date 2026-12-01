@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YardCash AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{padding:24px;background:#111a30;border-bottom:1px solid #26334c}
+h1{color:#35dc91;margin:0}
+header p{color:#aab7ce}
+main{padding:18px;max-width:850px;margin:auto}
+.card{background:#151f35;border:1px solid #293854;padding:20px;border-radius:15px;margin-bottom:17px}
+h2{font-size:19px}
+input,select,textarea{width:100%;padding:13px;margin:9px 0;background:#0b1426;color:white;border:1px solid #34445f;border-radius:8px}
+button{background:#20c879;color:#06150e;border:0;padding:13px 18px;border-radius:8px;font-weight:bold;cursor:pointer;width:100%;margin-top:8px}
+.output{background:#0a1425;padding:14px;border-radius:9px;margin-top:12px;white-space:pre-wrap;color:#b9f6d6}
+.price{font-size:28px;color:#35dc91;font-weight:bold}
+.small{color:#aab7ce;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>YardCash AI 💰</h1>
+<p>Your AI business and income assistant</p>
+</header>
+<main>
+<div class="card">
+<h2>Welcome to YardCash AI</h2>
+<p>Discover opportunities. Create content. Promote your business.</p>
+<p class="small">Serving Jamaica 🇯🇲 and the USA 🇺🇸</p>
+</div>
+
+<div class="card">
+<h2>💡 AI Income Ideas</h2>
+<input id="skill" placeholder="What skills do you have?">
+<select id="country">
+<option>Jamaica</option>
+<option>USA</option>
+</select>
+<button onclick="income()">Generate Income Ideas</button>
+<div id="incomeResult" class="output">Your ideas will appear here.</div>
+</div>
+
+<div class="card">
+<h2>📢 Marketing Caption Generator</h2>
+<input id="business" placeholder="Enter your business name">
+<input id="product" placeholder="What are you selling?">
+<button onclick="caption()">Create Marketing Caption</button>
+<div id="captionResult" class="output">Your caption will appear here.</div>
+</div>
+
+<div class="card">
+<h2>🎨 Flyer Text Creator</h2>
+<input id="flyerBusiness" placeholder="Business name">
+<input id="flyerOffer" placeholder="Your special offer">
+<button onclick="flyer()">Create Flyer Text</button>
+<div id="flyerResult" class="output">Your flyer text will appear here.</div>
+</div>
+
+<div class="card">
+<h2>⭐ YardCash Premium</h2>
+<p>Unlock premium access to YardCash AI.</p>
+<div class="price">J$1,000</div>
+<p>OR</p>
+<div class="price">US$8</div>
+<p class="small">One-time price proposal. Payment processing and account activation must be connected before accepting customers.</p>
+<button onclick="alert('Secure card checkout will be connected after payment provider setup.')">Pay by Visa / Mastercard</button>
+</div>
+
+<div class="card">
+<h2>About YardCash AI</h2>
+<p>Helping people discover legitimate income opportunities and promote their businesses.</p>
+<p class="small">YardCash AI © 2026</p>
+</div>
+</main>
+<script>
+function income(){
+let s=document.getElementById('skill').value;
+let c=document.getElementById('country').value;
+if(!s.trim()){alert('Enter your skills first');return}
+document.getElementById('incomeResult').innerText=
+"Income ideas for "+s+" in "+c+":\n\n1. Offer freelance services.\n2. Create promotional videos for small businesses.\n3. Design flyers and social media adverts.\n4. Sell digital content creation services.\n5. Contact potential clients and build a portfolio.\n\nThese are ideas, not guaranteed earnings.";
+}
+function caption(){
+let b=document.getElementById('business').value;
+let p=document.getElementById('product').value;
+if(!b||!p){alert('Enter your business and product');return}
+document.getElementById('captionResult').innerText=
+"🔥 CHECK THIS OUT!\n\n"+b+" is bringing you "+p+"!\n\nDon't miss out. Contact us today to order!\n\n#SupportSmallBusiness #ShopLocal";
+}
+function flyer(){
+let b=document.getElementById('flyerBusiness').value;
+let o=document.getElementById('flyerOffer').value;
+if(!b||!o){alert('Fill in both fields');return}
+document.getElementById('flyerResult').innerText=
+"🔥 SPECIAL OFFER 🔥\n\n"+b+"\n\n"+o+"\n\nContact us today!\n\nLimited offer. Terms may apply.";
+}
+</script>
+</body>
+</html>
